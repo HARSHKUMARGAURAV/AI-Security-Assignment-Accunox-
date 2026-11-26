@@ -1,21 +1,30 @@
-Python Books Fetcher
-A small Python project that fetches book data from the Open Library Search API, stores it in a local SQLite database, skips duplicates, and prints the saved records.
+# Python Books Fetcher
 
-Features
-Fetches books from the Open Library API (q=python, limit=10)
-Handles network and API errors gracefully (timeout + raise_for_status)
-Creates the SQLite database and table automatically
-Uses parameterized queries (? placeholders) to prevent SQL injection
-Skips duplicate books (same title, author and year)
-Displays all stored records in the terminal
-Tech Stack
-Tool	Purpose
-Python 3	Main language
-requests	HTTP calls to the API
-sqlite3	Built-in database module
-Open Library API	Source of book data
-Architecture
-High-level overview
+A small Python project that fetches book data from the [Open Library Search API](https://openlibrary.org/dev/docs/api/search), stores it in a local **SQLite** database, skips duplicates, and prints the saved records.
+
+## Features
+
+- Fetches books from the Open Library API (`q=python`, `limit=10`)
+- Handles network and API errors gracefully (timeout + `raise_for_status`)
+- Creates the SQLite database and table automatically
+- Uses parameterized queries (`?` placeholders) to prevent SQL injection
+- Skips duplicate books (same title, author and year)
+- Displays all stored records in the terminal
+
+## Tech Stack
+
+| Tool | Purpose |
+| --- | --- |
+| Python 3 | Main language |
+| `requests` | HTTP calls to the API |
+| `sqlite3` | Built-in database module |
+| Open Library API | Source of book data |
+
+## Architecture
+
+### High-level overview
+
+```mermaid
 flowchart LR
     A["Open Library API"] -->|"JSON response"| B["fetch_book()"]
     B -->|"list of book dicts"| C["store_books()"]
@@ -28,7 +37,11 @@ flowchart LR
     H -.-> B
     H -.-> C
     H -.-> E
-Program flow
+```
+
+### Program flow
+
+```mermaid
 flowchart TD
     Start(["Start: main()"]) --> Create["create_database()"]
     Create --> Fetch["fetch_book()"]
@@ -46,7 +59,11 @@ flowchart TD
     Commit --> Show["display_books()"]
     Show --> End(["End"])
     Msg --> End
-Sequence of interactions
+```
+
+### Sequence of interactions
+
+```mermaid
 sequenceDiagram
     participant U as User
     participant M as main.py
@@ -69,7 +86,11 @@ sequenceDiagram
     M->>DB: SELECT all books
     DB-->>M: rows
     M-->>U: print records
-Database schema
+```
+
+### Database schema
+
+```mermaid
 erDiagram
     BOOKS {
         INTEGER id PK "AUTOINCREMENT"
@@ -77,27 +98,51 @@ erDiagram
         TEXT author "comma-separated names"
         INTEGER publication_year "first_publish_year"
     }
-Project Structure
+```
+
+## Project Structure
+
+```
 .
 ├── main.py       # Fetch, store and display logic
 ├── books.db      # SQLite database (created on first run)
 └── README.md
-Functions
-Function	Description
-fetch_book()	Calls the API and returns a list of books, or [] on failure
-create_database()	Creates books.db and the books table if missing
-store_books(books)	Extracts title, author and year; inserts non-duplicate rows
-display_books()	Selects all rows and prints them
-main()	Runs the whole pipeline
-Getting Started
-1. Clone the repository
+```
+
+## Functions
+
+| Function | Description |
+| --- | --- |
+| `fetch_book()` | Calls the API and returns a list of books, or `[]` on failure |
+| `create_database()` | Creates `books.db` and the `books` table if missing |
+| `store_books(books)` | Extracts title, author and year; inserts non-duplicate rows |
+| `display_books()` | Selects all rows and prints them |
+| `main()` | Runs the whole pipeline |
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
 cd YOUR-REPO
-2. Install dependencies
+```
+
+### 2. Install dependencies
+
+```bash
 pip install requests
-3. Run
+```
+
+### 3. Run
+
+```bash
 python main.py
-Sample Output
+```
+
+## Sample Output
+
+```
 database and table created successfully.
 successfully fetched 10 books.
 10 new books inserted successfully.
@@ -110,12 +155,17 @@ title: Python Crash Course
 Author: Eric Matthes
 publication year: 2015
 -------------------------------
+```
+
 Running the script again will skip the books that already exist.
 
-Possible Improvements
-Let the user choose the search term and limit (command-line arguments)
-Add a UNIQUE constraint on (title, author, publication_year)
-Use with sqlite3.connect(...) so connections always close
-Add logging and unit tests
-License
+## Possible Improvements
+
+- Let the user choose the search term and limit (command-line arguments)
+- Add a `UNIQUE` constraint on `(title, author, publication_year)`
+- Use `with sqlite3.connect(...)` so connections always close
+- Add logging and unit tests
+
+## License
+
 This project is for learning purposes. Feel free to use and modify it.
