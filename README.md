@@ -136,6 +136,3 @@ Let the user choose the search term and limit (command-line arguments)
 Add a UNIQUE constraint on (title, author, publication_year)
 Use with sqlite3.connect(...) so connections always close
 Add logging and unit tests
-License
-
-This project is for learning purposes. Feel free to use and modify it.
